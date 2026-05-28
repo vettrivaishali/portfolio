@@ -1,0 +1,220 @@
+/*
+  styles.css — PROFESSIONAL EDITORIAL THEME
+  ===========================================
+  Aesthetic: Luxury design studio / editorial magazine
+  Palette: Ivory cream + dusty rose + slate blue + warm charcoal
+  Fonts: Playfair Display (headings) + Nunito Sans (body)
+  
+  Think: Notion meets a high-end architecture firm's website.
+  Light, airy, typographically refined.
+*/
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* PALETTE */
+  --bg:           #f7f4ef;   /* warm ivory */
+  --bg2:          #f0ebe2;   /* slightly deeper cream */
+  --surface:      #ffffff;   /* pure white cards */
+  --surface2:     #faf8f5;   /* off-white input */
+  --border:       #e2d9cc;   /* warm beige border */
+  --border2:      #d0c4b4;   /* slightly darker */
+
+  /* ACCENTS */
+  --rose:         #c9847a;   /* dusty rose — primary accent */
+  --rose-light:   #f0ddd9;   /* rose tint */
+  --slate:        #7a8ea0;   /* slate blue — secondary accent */
+  --slate-light:  #dce5ed;   /* slate tint */
+  --gold:         #b8965a;   /* warm gold — highlights */
+
+  /* TEXT */
+  --text:         #2c2420;   /* deep warm charcoal */
+  --text-mid:     #6b5c54;   /* medium brown */
+  --text-muted:   #9a8880;   /* muted warm grey */
+
+  /* FONTS */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Nunito Sans', sans-serif;
+
+  /* SPACING / SHAPE */
+  --radius:       8px;
+  --radius-lg:    16px;
+  --max-width:    1120px;
+  --transition:   0.25s ease;
+
+  /* SHADOW */
+  --shadow-sm:    0 2px 12px rgba(44, 36, 32, 0.06);
+  --shadow-md:    0 8px 32px rgba(44, 36, 32, 0.10);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper texture via repeating gradient */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+a { color: var(--rose); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--text); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ── LAYOUT ── */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section { padding: 100px 0; }
+
+/* ── SECTION HEADER STYLE ── */
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.eyebrow-line {
+  width: 40px;
+  height: 1px;
+  background: var(--rose);
+}
+.eyebrow-text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 52px;
+}
+.section-heading em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border2);
+  transform: translateY(-3px);
+}
+
+/* ── TAGS ── */
+.tag {
+  display: inline-block;
+  padding: 4px 13px;
+  border-radius: 100px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.tag-rose {
+  background: var(--rose-light);
+  color: var(--rose);
+  border: 1px solid rgba(201,132,122,0.25);
+}
+.tag-slate {
+  background: var(--slate-light);
+  color: var(--slate);
+  border: 1px solid rgba(122,142,160,0.25);
+}
+.tag-gold {
+  background: #f5ead5;
+  color: var(--gold);
+  border: 1px solid rgba(184,150,90,0.25);
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--rose);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #b8706a;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201,132,122,0.35);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border2);
+}
+.btn-outline:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+  transform: translateY(-2px);
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+  margin: 0;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.65s ease forwards; }
+.d1 { animation-delay: 0.1s; opacity: 0; }
+.d2 { animation-delay: 0.22s; opacity: 0; }
+.d3 { animation-delay: 0.34s; opacity: 0; }
+.d4 { animation-delay: 0.46s; opacity: 0; }
+.d5 { animation-delay: 0.58s; opacity: 0; }
